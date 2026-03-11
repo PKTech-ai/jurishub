@@ -1,0 +1,13 @@
+{
+  "name": "adv-portal",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "services/*"
+  ],
+  "scripts": {
+    "dev:web": "npm -w apps/web run dev",
+    "dev:api": "npm -w apps/api run start:dev",
+    "seed:finance": "node apps/api/prisma/seed.js"
+  }
+}

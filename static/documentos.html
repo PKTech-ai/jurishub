@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Documentos | JurisHUB</title>
+
+  <!-- Fonts / Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.4.21/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "var(--color-accent)",
+            "primary-dark": "var(--color-accent-strong)",
+            "primary-light": "var(--color-accent-soft)",
+            "brown-dark": "var(--color-text)",
+            "brown-light": "var(--color-text-muted)",
+            "background-light": "var(--color-bg)",
+            "background-dark": "var(--color-bg-alt)",
+            "card-light": "var(--color-card)",
+            "card-dark": "var(--color-card-strong)",
+            "text-light-primary": "var(--color-text)",
+            "text-dark-primary": "var(--color-text)",
+            "text-light-secondary": "var(--color-text-muted)",
+            "text-dark-secondary": "var(--color-text-muted)",
+            "border-light": "var(--color-border)",
+            "border-dark": "var(--color-border)",
+            "accent-cool": "var(--color-accent-cool)"
+          },
+          fontFamily: {
+            display: ["Inter", "sans-serif"],
+            sans: ["Inter", "Source Sans 3", "sans-serif"],
+          },
+          borderRadius: { DEFAULT: "14px", lg: "18px", xl: "22px" },
+          boxShadow: {
+            soft: "0 18px 40px -28px var(--color-shadow-strong)",
+            softsm: "0 10px 24px -20px var(--color-shadow)"
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --color-bg: #f5f7fb;
+      --color-bg-alt: #eef2f7;
+      --color-card: rgba(255, 255, 255, 0.96);
+      --color-card-strong: #ffffff;
+      --color-text: #0f172a;
+      --color-text-muted: #64748b;
+      --color-border: #e2e8f0;
+      --color-accent: #1d4ed8;
+      --color-accent-strong: #1e3a8a;
+      --color-accent-soft: #dbeafe;
+      --color-accent-cool: #14b8a6;
+      --color-shadow: rgba(15, 23, 42, 0.14);
+      --color-shadow-strong: rgba(15, 23, 42, 0.28);
+      --glow-warm: rgba(249, 115, 22, 0.2);
+      --glow-cool: rgba(59, 130, 246, 0.18);
+      --glow-neutral: rgba(255, 255, 255, 0.22);
+      --tone-emerald-bg: #dcfce7;
+      --tone-emerald-text: #047857;
+      --tone-sky-bg: #e0f2fe;
+      --tone-sky-text: #0c4a6e;
+      --tone-amber-bg: #fef3c7;
+      --tone-amber-text: #92400e;
+      --tone-rose-bg: #ffe4e6;
+      --tone-rose-text: #9f1239;
+      --tone-violet-bg: #ede9fe;
+      --tone-violet-text: #5b21b6;
+    }
+    .dark {
+      --color-bg: #0b1120;
+      --color-bg-alt: #111827;
+      --color-card: rgba(17, 24, 39, 0.9);
+      --color-card-strong: #0f172a;
+      --color-text: #e2e8f0;
+      --color-text-muted: #94a3b8;
+      --color-border: #1f2937;
+      --color-accent: #60a5fa;
+      --color-accent-strong: #3b82f6;
+      --color-accent-soft: #0f1f3a;
+      --color-accent-cool: #2dd4bf;
+      --color-shadow: rgba(0, 0, 0, 0.4);
+      --color-shadow-strong: rgba(0, 0, 0, 0.65);
+      --glow-warm: rgba(251, 146, 60, 0.16);
+      --glow-cool: rgba(59, 130, 246, 0.18);
+      --glow-neutral: rgba(255, 255, 255, 0.06);
+      --tone-emerald-bg: rgba(16, 185, 129, 0.18);
+      --tone-emerald-text: #6ee7b7;
+      --tone-sky-bg: rgba(56, 189, 248, 0.18);
+      --tone-sky-text: #7dd3fc;
+      --tone-amber-bg: rgba(245, 158, 11, 0.2);
+      --tone-amber-text: #fbbf24;
+      --tone-rose-bg: rgba(244, 63, 94, 0.2);
+      --tone-rose-text: #fda4af;
+      --tone-violet-bg: rgba(139, 92, 246, 0.2);
+      --tone-violet-text: #c4b5fd;
+    }
+    body {
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      line-height: 1.55;
+      position: relative;
+    }
+    .font-display {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    h1.font-display {
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    h2.font-display,
+    h3.font-display {
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    label {
+      font-weight: 500;
+    }
+    button {
+      font-weight: 600;
+    }
+    a[class*="rounded-"][class*='px-'][class*='py-'] {
+      font-weight: 600;
+    }
+
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(900px 480px at -10% -20%, var(--glow-warm), transparent 60%),
+        radial-gradient(900px 520px at 110% -10%, var(--glow-cool), transparent 55%),
+        radial-gradient(800px 500px at 50% 120%, var(--glow-neutral), transparent 60%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: rise 0.6s ease forwards;
+      animation-delay: var(--delay, 0ms);
+    }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      align-self: flex-start;
+      overflow: hidden;
+      transition: width 0.25s ease;
+      will-change: width;
+    }
+    .sidebar .nav-text,
+    .sidebar .nav-title {
+      transition: opacity 0.2s ease;
+    }
+    .sidebar-collapsed .sidebar {
+      width: 4.75rem;
+    }
+    .sidebar-collapsed .sidebar .nav-text,
+    .sidebar-collapsed .sidebar .nav-title {
+      opacity: 0;
+      pointer-events: none;
+      width: 0;
+      overflow: hidden;
+    }
+    .sidebar-collapsed .sidebar nav a {
+      justify-content: center;
+    }
+    .sidebar-collapsed .sidebar .nav-icon {
+      margin-right: 0;
+    }
+
+    .sidebar nav a {
+      font-weight: 500;
+      border-radius: 12px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .sidebar nav a:hover {
+      background: var(--color-bg-alt);
+    }
+    .sidebar nav a[aria-current="page"] {
+      background: var(--color-accent-soft);
+      color: var(--color-accent-strong);
+    }
+    .sidebar nav a[aria-current="page"] .nav-icon {
+      color: var(--color-accent-strong);
+    }
+    .sidebar .nav-text {
+      letter-spacing: 0.01em;
+    }
+
+    .sidebar nav a[aria-current="page"]::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 52%;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--color-accent-strong) 70%, transparent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent-soft) 65%, transparent);
+    }
+    .sidebar nav a {
+      position: relative;
+      padding-left: 1.75rem;
+    }
+    .sidebar-collapsed .sidebar nav a {
+      padding-left: 0.75rem;
+    }
+    .sidebar-collapsed .sidebar nav a[aria-current="page"]::before {
+      left: 50%;
+      transform: translate(-50%, -50%);
+      height: 30%;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .badge[data-tone="emerald"] { background: var(--tone-emerald-bg); color: var(--tone-emerald-text); }
+    .badge[data-tone="sky"] { background: var(--tone-sky-bg); color: var(--tone-sky-text); }
+    .badge[data-tone="amber"] { background: var(--tone-amber-bg); color: var(--tone-amber-text); }
+    .badge[data-tone="rose"] { background: var(--tone-rose-bg); color: var(--tone-rose-text); }
+    .badge[data-tone="violet"] { background: var(--tone-violet-bg); color: var(--tone-violet-text); }
+    .color-rail {
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #22c55e, #f59e0b, #f43f5e, #8b5cf6);
+      box-shadow: 0 8px 24px -18px var(--color-shadow-strong);
+    }
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      inset: -40% 0 auto auto;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.45), transparent 70%);
+      opacity: 0.45;
+    }
+    .soft-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+    }
+    .doc-editor {
+      min-height: 280px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: "Source Sans 3", sans-serif;
+    }
+    .dark .doc-editor {
+      background: var(--color-bg-alt);
+    }
+    .doc-editor:focus {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    .doc-editor:empty:before {
+      content: attr(data-placeholder);
+      color: var(--color-text-muted);
+    }
+    .doc-preview {
+      max-height: 180px;
+      overflow: auto;
+      white-space: pre-wrap;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      font-family: "Source Sans 3", sans-serif;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 44px -30px var(--color-shadow-strong);
+    }
+    .filter-shell {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.86));
+      border: 1px solid var(--color-border);
+      border-radius: 18px;
+      padding: 12px 16px;
+      box-shadow: 0 14px 30px -24px var(--color-shadow-strong);
+    }
+    .dark .filter-shell {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.78));
+    }
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { animation: none; opacity: 1; transform: none; }
+    }
+  
+    .powered-by {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+    }
+    .powered-by svg {
+      width: 120px;
+      height: auto;
+    }
+    .powered-by span {
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+</style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-text-light-primary dark:text-dark-primary antialiased">
+<div class="flex min-h-screen">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar hidden md:flex md:flex-col w-64 bg-card-light dark:bg-card-dark border-r border-border-light dark:border-border-dark">
+    <div class="px-5 py-6 flex flex-col h-full">
+      <div class="flex items-center justify-between">
+        <div class="nav-title text-xs uppercase tracking-wider text-text-light-secondary dark:text-dark-secondary">Navegacao</div>
+        <button id="toggleSidebar" class="hidden md:inline-flex items-center justify-center h-8 w-8 rounded-full hover:bg-background-light dark:hover:bg-background-dark" title="Recolher barra lateral">
+          <span id="toggleSidebarIcon" class="material-icons-outlined text-sm text-text-light-secondary dark:text-dark-secondary">chevron_left</span>
+        </button>
+      </div>
+      <nav class="mt-4 space-y-1 text-sm">
+        <a href="/index" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined nav-icon text-base text-text-light-secondary dark:text-dark-secondary">home</span>
+          <span class="nav-text">Inicio</span>
+        </a>
+        <a href="/dashboard" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined nav-icon text-base text-text-light-secondary dark:text-dark-secondary">dashboard</span>
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a href="/clientes" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined nav-icon text-base text-text-light-secondary dark:text-dark-secondary">group</span>
+          <span class="nav-text">Clientes</span>
+        </a>
+        <a href="/processos" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined nav-icon text-base text-text-light-secondary dark:text-dark-secondary">gavel</span>
+          <span class="nav-text">Processos</span>
+        </a>
+        <a href="/prazos" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined nav-icon text-base text-text-light-secondary dark:text-dark-secondary">event</span>
+          <span class="nav-text">Prazos</span>
+        </a>
+        <a href="/financeiro" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined nav-icon text-base text-text-light-secondary dark:text-dark-secondary">account_balance_wallet</span>
+          <span class="nav-text">Financeiro</span>
+        </a>
+        <a href="/documentos" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-md bg-background-light dark:bg-background-dark">
+          <span class="material-icons-outlined nav-icon text-base text-text-light-secondary dark:text-dark-secondary">folder</span>
+          <span class="nav-text">Documentos</span>
+        </a>
+        <a href="/chat" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined nav-icon text-base text-text-light-secondary dark:text-dark-secondary">chat</span>
+          <span class="nav-text">Chat</span>
+        </a>
+        <a href="/atendimento" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined nav-icon text-base text-text-light-secondary dark:text-dark-secondary">support_agent</span>
+          <span class="nav-text">Atendimento</span>
+        </a>
+      </nav>
+      <div class="powered-by">
+        <span>Powered by:</span>
+        <svg width="120" viewBox="0 0 414 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <g filter="url(#filter0_d_22_14)">
+            <path d="M404.937 91.2C403.832 91.2 402.937 90.3046 402.937 89.2V60.29C402.937 56.55 402.552 53.2133 401.782 50.28C401.048 47.3467 399.912 44.8533 398.372 42.8C396.868 40.7467 394.962 39.1883 392.652 38.125C390.378 37.0617 387.683 36.53 384.567 36.53C381.34 36.53 378.535 37.0983 376.152 38.235C373.805 39.335 371.862 40.8933 370.322 42.91C368.818 44.9267 367.682 47.3283 366.912 50.115C366.35 52.2196 366.004 54.4744 365.872 56.8796C365.807 58.0775 364.763 59.0082 363.572 58.8642L362.567 58.7427C361.562 58.6213 360.802 57.7687 360.835 56.7575C361.019 51.1345 362.091 46.4454 364.052 42.69C366.252 38.51 369.203 35.43 372.907 33.45C376.61 31.4333 380.772 30.425 385.392 30.425C388.655 30.425 391.57 30.9017 394.137 31.855C396.74 32.8083 398.995 34.165 400.902 35.925C402.808 37.6483 404.385 39.7017 405.632 42.085C406.878 44.4317 407.795 47.0167 408.382 49.84C409.005 52.6633 409.317 55.615 409.317 58.695V89.2C409.317 90.3046 408.421 91.2 407.317 91.2H404.937ZM361.432 91.2C360.327 91.2 359.432 90.3046 359.432 89.2V14C359.432 12.8954 360.327 12 361.432 12H363.207C364.311 12 365.207 12.8954 365.207 14V57.4575C365.207 57.6246 365.342 57.76 365.509 57.76C365.676 57.76 365.812 57.8954 365.812 58.0625V89.2C365.812 90.3046 364.916 91.2 363.812 91.2H361.432Z" fill="#1E1E1E"/>
+          </g>
+          <g filter="url(#filter1_d_22_14)">
+            <path d="M325.73 90.7C319.79 90.7 314.785 89.38 310.715 86.74C306.645 84.0633 303.547 80.3783 301.42 75.685C299.33 70.955 298.249 65.51 298.175 59.35C298.249 53.08 299.349 47.5983 301.475 42.905C303.639 38.175 306.755 34.5083 310.825 31.905C314.895 29.3017 319.882 28 325.785 28C331.542 28 336.602 29.3933 340.965 32.18C344.795 34.5733 347.597 37.7582 349.371 41.7346C349.816 42.7322 349.272 43.8664 348.246 44.2419L345.749 45.1559C344.738 45.5263 343.624 45.0219 343.126 44.0663C341.633 41.2014 339.538 38.926 336.84 37.24C333.614 35.1867 329.91 34.16 325.73 34.16C321.037 34.16 317.169 35.2417 314.125 37.405C311.082 39.5317 308.809 42.4833 307.305 46.26C305.802 50.0367 305.014 54.4 304.94 59.35C305.05 66.94 306.829 73.045 310.275 77.665C313.759 82.2483 318.91 84.54 325.73 84.54C329.947 84.54 333.595 83.5683 336.675 81.625C339.315 79.9792 341.428 77.7023 343.016 74.7942C343.512 73.8855 344.576 73.4118 345.555 73.7469L348.001 74.5834C349.122 74.9669 349.671 76.2391 349.104 77.2795C346.893 81.3415 343.996 84.5133 340.415 86.795C336.272 89.3983 331.377 90.7 325.73 90.7Z" fill="#1E1E1E"/>
+          </g>
+          <g filter="url(#filter2_d_22_14)">
+            <path d="M264.449 90.7C258.766 90.7 253.853 89.435 249.709 86.905C245.566 84.3383 242.358 80.7267 240.084 76.07C237.811 71.3767 236.674 65.84 236.674 59.46C236.674 52.97 237.793 47.3783 240.029 42.685C242.303 37.955 245.493 34.325 249.599 31.795C253.743 29.265 258.656 28 264.339 28C270.096 28 275.009 29.32 279.079 31.96C283.186 34.5633 286.303 38.34 288.429 43.29C290.386 47.7672 291.413 53.0693 291.51 59.1962C291.527 60.2884 290.633 61.165 289.541 61.165H286.909C285.805 61.165 284.909 60.2696 284.909 59.165V58.965C284.726 50.825 282.893 44.6283 279.409 40.375C275.926 36.1217 270.939 33.995 264.449 33.995C257.739 33.995 252.551 36.2133 248.884 40.65C245.254 45.05 243.439 51.2833 243.439 59.35C243.439 67.3433 245.254 73.54 248.884 77.94C252.551 82.34 257.703 84.54 264.339 84.54C268.923 84.54 272.919 83.4767 276.329 81.35C279.28 79.4976 281.708 76.9731 283.61 73.7766C284.155 72.8614 285.289 72.4481 286.263 72.8789L288.381 73.8161C289.405 74.2687 289.864 75.4766 289.328 76.4591C287.008 80.7183 283.866 84.0719 279.904 86.52C275.394 89.3067 270.243 90.7 264.449 90.7ZM243.019 61.165C241.915 61.165 241.019 60.2696 241.019 59.165V57.445C241.019 56.3404 241.915 55.445 243.019 55.445H285.934C287.039 55.445 287.934 56.3404 287.934 57.445V59.165C287.934 60.2696 287.039 61.165 285.934 61.165H243.019Z" fill="#1E1E1E"/>
+          </g>
+          <g filter="url(#filter3_d_22_14)">
+            <path d="M209.45 91.2C208.346 91.2 207.45 90.3046 207.45 89.2V20.16C207.45 19.0554 206.555 18.16 205.45 18.16H181.07C179.966 18.16 179.07 17.2646 179.07 16.16V14C179.07 12.8954 179.966 12 181.07 12H240.155C241.26 12 242.155 12.8954 242.155 14V16.16C242.155 17.2646 241.26 18.16 240.155 18.16H215.775C214.671 18.16 213.775 19.0554 213.775 20.16V89.2C213.775 90.3046 212.88 91.2 211.775 91.2H209.45Z" fill="#1E1E1E"/>
+          </g>
+          <path d="M160 0C164.418 0 168 3.58172 168 8V96C168 100.418 164.418 104 160 104H8C3.58172 104 1.61069e-07 100.418 0 96V8C0 3.58172 3.58172 8.0532e-08 8 0H160ZM22.7002 12C20.4911 12 18.7002 13.7909 18.7002 16V87.2002C18.7003 89.4092 20.4911 91.2002 22.7002 91.2002H29.6602C31.8692 91.2001 33.6601 89.4092 33.6602 87.2002V68.3604C33.6602 66.1512 35.451 64.3604 37.6602 64.3604H52.1396C52.8729 64.3604 53.8999 64.3233 55.2197 64.25C56.5397 64.1767 57.7136 64.0666 58.7402 63.9199C63.4334 63.1866 67.2834 61.6284 70.29 59.2451C73.3333 56.8618 75.57 53.8735 77 50.2803C78.4667 46.6503 79.2002 42.6164 79.2002 38.1797C79.2002 33.7431 78.4846 29.728 77.0547 26.1348C75.6247 22.5049 73.388 19.4985 70.3447 17.1152C67.3381 14.732 63.4701 13.1738 58.7402 12.4404C57.7136 12.2571 56.5397 12.147 55.2197 12.1104C53.9365 12.037 52.9096 12 52.1396 12H22.7002ZM91.043 12C89.3861 12 88.043 13.3431 88.043 15V88.2002C88.0431 89.857 89.3862 91.2002 91.043 91.2002H100.003C101.66 91.2002 103.003 89.857 103.003 88.2002V63.1045C103.003 60.3344 106.437 59.0442 108.261 61.1289L133.677 90.1758C134.246 90.8267 135.07 91.2002 135.935 91.2002H146.873C149.452 91.2002 150.829 88.1618 149.129 86.2227L119.998 52.9951C119.018 51.8775 119.005 50.2108 119.966 49.0771L147.214 16.9404C148.867 14.9913 147.481 12 144.926 12H134.557C133.661 12.0001 132.813 12.4003 132.243 13.0908L108.316 42.0811C106.526 44.2506 103.003 42.9849 103.003 40.1719V15C103.003 13.3431 101.66 12 100.003 12H91.043ZM51.4805 25.9697C52.2503 25.9697 53.0934 26.0068 54.0098 26.0801C54.9264 26.1534 55.7701 26.2995 56.54 26.5195C58.5567 27.0695 60.1148 28.0052 61.2148 29.3252C62.3148 30.6085 63.0664 32.0567 63.4697 33.6699C63.9097 35.2465 64.1299 36.7498 64.1299 38.1797C64.1299 39.6097 63.9097 41.1318 63.4697 42.7451C63.0664 44.3217 62.3148 45.7699 61.2148 47.0898C60.1149 48.3732 58.5567 49.2898 56.54 49.8398C55.77 50.0598 54.9264 50.2069 54.0098 50.2803C53.0934 50.3536 52.2503 50.3896 51.4805 50.3896H37.6602C35.451 50.3896 33.6602 48.5988 33.6602 46.3896V29.9697C33.6603 27.7607 35.4511 25.9697 37.6602 25.9697H51.4805Z" fill="#1E1E1E"/>
+          <defs>
+            <filter id="filter0_d_22_14" x="355.432" y="8" width="57.885" height="87.2" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+              <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+              <feOffset/>
+              <feGaussianBlur stdDeviation="2"/>
+              <feComposite in2="hardAlpha" operator="out"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"/>
+              <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_22_14"/>
+              <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_22_14" result="shape"/>
+            </filter>
+            <filter id="filter1_d_22_14" x="294.175" y="24" width="59.3519" height="70.7" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+              <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+              <feOffset/>
+              <feGaussianBlur stdDeviation="2"/>
+              <feComposite in2="hardAlpha" operator="out"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"/>
+              <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_22_14"/>
+              <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_22_14" result="shape"/>
+            </filter>
+            <filter id="filter2_d_22_14" x="232.674" y="24" width="62.8357" height="70.7" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+              <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+              <feOffset/>
+              <feGaussianBlur stdDeviation="2"/>
+              <feComposite in2="hardAlpha" operator="out"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"/>
+              <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_22_14"/>
+              <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_22_14" result="shape"/>
+            </filter>
+            <filter id="filter3_d_22_14" x="175.07" y="8" width="71.085" height="87.2" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+              <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+              <feOffset/>
+              <feGaussianBlur stdDeviation="2"/>
+              <feComposite in2="hardAlpha" operator="out"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"/>
+              <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_22_14"/>
+              <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_22_14" result="shape"/>
+            </filter>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex flex-col min-h-screen flex-1">
+
+    <!-- Header -->
+    <header class="bg-card-light dark:bg-card-dark sticky top-0 z-10 shadow-softsm border-b border-border-light dark:border-border-dark backdrop-blur">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <div class="flex items-center space-x-4">
+            <button id="toggleNav" class="md:hidden p-2 rounded-full hover:bg-background-light dark:hover:bg-background-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-card-light dark:focus:ring-offset-card-dark" title="Menu">
+              <span class="material-icons-outlined text-text-light-secondary dark:text-dark-secondary">menu</span>
+            </button>
+            <img src="/static/assets/jurishub_logo.svg" alt="JurisHUB" class="h-9 w-auto object-contain" />
+            <h1 class="font-display text-xl font-semibold text-brown-dark dark:text-dark-primary">
+              JurisHUB <span class="font-sans text-lg font-normal text-brown-light dark:text-dark-secondary">| Portal de Demonstracao</span>
+            </h1>
+          </div>
+          <div class="flex items-center space-x-4">
+            <button id="toggleDark" class="p-2 rounded-full hover:bg-background-light dark:hover:bg-background-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-card-light dark:focus:ring-offset-card-dark" title="Alternar tema">
+              <span class="material-icons-outlined text-text-light-secondary dark:text-dark-secondary">dark_mode</span>
+            </button>
+            <img alt="Avatar do usuario" class="h-10 w-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCv_CnUZcif-Vyil9iCMzXGwFgM-KuLh2Ykw02UF8NRTjuIm1eTODdHpP_8w540hibBfUUa_StdU4CWP-e38Hn9ko_A_jCtmiu3pm52uFRtiTpMX1WynsIlka_8hvVKHIVkdGAWcKhufhWPQIc7Z_61zIt5evPxRvTbUIrYpAEdToEgQKv418qWyhSj00ZdoU1qtgERazTj0EJGr97I_Y0o9ToFpeRLxfskwIPt8r8_-FzieZ8SG-NLd9cfAmJ7hVItww1OkzH4j0"/>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div id="mobileNav" class="md:hidden hidden bg-card-light dark:bg-card-dark border-b border-border-light dark:border-border-dark">
+      <nav class="px-4 py-3 grid grid-cols-2 gap-2 text-sm">
+        <a href="/index" class="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined text-base text-text-light-secondary dark:text-dark-secondary">home</span>
+          <span>Inicio</span>
+        </a>
+        <a href="/dashboard" class="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined text-base text-text-light-secondary dark:text-dark-secondary">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="/clientes" class="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined text-base text-text-light-secondary dark:text-dark-secondary">group</span>
+          <span>Clientes</span>
+        </a>
+        <a href="/processos" class="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined text-base text-text-light-secondary dark:text-dark-secondary">gavel</span>
+          <span>Processos</span>
+        </a>
+        <a href="/prazos" class="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined text-base text-text-light-secondary dark:text-dark-secondary">event</span>
+          <span>Prazos</span>
+        </a>
+        <a href="/financeiro" class="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined text-base text-text-light-secondary dark:text-dark-secondary">account_balance_wallet</span>
+          <span>Financeiro</span>
+        </a>
+        <a href="/documentos" class="flex items-center gap-2 px-3 py-2 rounded-md bg-background-light dark:bg-background-dark">
+          <span class="material-icons-outlined text-base text-text-light-secondary dark:text-dark-secondary">folder</span>
+          <span>Documentos</span>
+        </a>
+        <a href="/chat" class="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined text-base text-text-light-secondary dark:text-dark-secondary">chat</span>
+          <span>Chat</span>
+        </a>
+        <a href="/atendimento" class="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-background-light dark:hover:bg-background-dark">
+          <span class="material-icons-outlined text-base text-text-light-secondary dark:text-dark-secondary">support_agent</span>
+          <span>Atendimento</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Main -->
+    <main class="flex-grow container mx-auto p-4 sm:p-6 lg:p-8">
+      <div class="flex flex-col gap-2 mb-4 reveal" style="--delay: 80ms;">
+        <h2 class="font-display text-3xl font-semibold">Documentos</h2>
+        <p class="text-sm text-text-light-secondary dark:text-dark-secondary">Central de arquivos com tags e status de compartilhamento.</p>
+      </div>
+      <div class="color-rail mb-6 reveal" style="--delay: 120ms;"></div>
+
+      <section class="bg-card-light dark:bg-card-dark rounded-xl shadow-soft border border-border-light dark:border-border-dark p-6 mb-8 reveal card-hover" style="--delay: 140ms;">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-primary-light text-primary flex items-center justify-center">
+              <span class="material-icons-outlined">auto_fix_high</span>
+            </div>
+            <div>
+              <div class="font-medium">Escrever documento com JULIA</div>
+              <div class="text-xs text-text-light-secondary dark:text-dark-secondary">Gere minutas juridicas com base em modelos e dados do caso.</div>
+            </div>
+          </div>
+          <span class="badge" data-tone="violet">JULIA</span>
+        </div>
+        <div class="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div>
+              <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Tipo de documento</label>
+              <select id="docTypeSelect" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2">
+                <option>Peticao inicial</option>
+                <option>Contestacao</option>
+                <option>Replica</option>
+                <option>Recurso de apelacao</option>
+                <option>Agravo de instrumento</option>
+                <option>Agravo interno</option>
+                <option>Embargos de declaracao</option>
+                <option>Recurso especial</option>
+                <option>Recurso extraordinario</option>
+                <option>Mandado de seguranca</option>
+                <option>Habeas corpus</option>
+                <option>Notificacao extrajudicial</option>
+                <option>Contrato de honorarios</option>
+                <option>Procuracao</option>
+                <option>Parecer juridico</option>
+                <option>Acordo judicial/extrajudicial</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Informacoes do caso</label>
+              <textarea id="docInstructions" rows="6" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2" placeholder="Descreva fatos, pedidos, teses juridicas, prazos e observacoes relevantes."></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Cliente</label>
+                <input id="docClientName" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2" placeholder="Nome do cliente" />
+              </div>
+              <div>
+                <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Parte contraria</label>
+                <input id="docOpposingParty" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2" placeholder="Nome da parte adversa" />
+              </div>
+              <div>
+                <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Numero do processo</label>
+                <input id="docProcessNumber" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2" placeholder="0000000-00.0000.0.00.0000" />
+              </div>
+              <div>
+                <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Vara / tribunal</label>
+                <input id="docCourt" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2" placeholder="Vara Civel / TRF" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Cidade / UF</label>
+                <input id="docCityState" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2" placeholder="Sao Paulo - SP" />
+              </div>
+            </div>
+            <div>
+              <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Documento de amostra (opcional)</label>
+              <input id="docSample" type="file" accept=".docx,.txt,.md,.html,.htm" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2 text-sm" />
+              <p class="text-xs text-text-light-secondary dark:text-dark-secondary mt-1">Amostras .docx, .txt, .md ou .html sao convertidas para HTML. PDF nao e suportado.</p>
+            </div>
+            <div class="rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark p-3">
+  <div class="text-xs text-text-light-secondary dark:text-dark-secondary">Modelo base (editavel)</div>
+  <div id="docBasePreview" class="doc-editor prose max-w-none dark:prose-invert mt-2" contenteditable="true" data-placeholder="Cole ou carregue uma amostra para editar."></div>
+</div>
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="font-medium">Documento gerado (editavel)</div>
+                <div class="text-xs text-text-light-secondary dark:text-dark-secondary">Ajuste o texto antes de baixar o PDF.</div>
+              </div>
+              <div id="docStatus" class="text-xs text-text-light-secondary dark:text-dark-secondary">Pronto para gerar</div>
+            </div>
+            <div id="docOutput" class="doc-editor prose max-w-none dark:prose-invert" contenteditable="true" data-placeholder="O documento gerado pela JULIA aparecera aqui."></div>
+            <div class="flex flex-wrap gap-3">
+              <button id="docGenerate" class="px-4 py-2 rounded-md bg-primary text-white text-sm font-medium shadow-softsm">Gerar com JULIA</button>
+              <button id="docRetry" class="px-4 py-2 rounded-md border border-border-light dark:border-border-dark text-sm font-medium hover:bg-background-light dark:hover:bg-background-dark" disabled>Tentar de novo</button>
+              <button id="docDownload" class="px-4 py-2 rounded-md border border-border-light dark:border-border-dark text-sm font-medium hover:bg-background-light dark:hover:bg-background-dark" disabled>Baixar PDF</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 reveal" style="--delay: 140ms;">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-primary-light text-primary flex items-center justify-center">
+            <span class="material-icons-outlined">folder</span>
+          </div>
+          <div>
+            <div class="font-medium">Biblioteca de documentos</div>
+            <div class="text-xs text-text-light-secondary dark:text-dark-secondary">Arquivos organizados por cliente e processo.</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 items-center filter-shell">
+          <input id="docSearch" class="h-10 lg:col-span-2 rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 text-sm" placeholder="Buscar documentos"/>
+          <select id="docStatusFilter" class="h-10 rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 text-sm">
+            <option value="">Status</option>
+            <option value="ativo">Ativo</option>
+            <option value="arquivado">Arquivado</option>
+          </select>
+          <select id="docSignatureFilter" class="h-10 rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 text-sm">
+            <option value="">Assinatura</option>
+            <option value="nao_enviado">Nao enviado</option>
+            <option value="enviado">Enviado</option>
+            <option value="assinado">Assinado</option>
+            <option value="recusado">Recusado</option>
+          </select>
+          <button id="docFilterBtn" class="h-10 rounded-md border border-border-light dark:border-border-dark text-sm font-medium hover:bg-background-light dark:hover:bg-background-dark">Filtrar</button>
+          <button id="openUploadModal" class="h-10 rounded-md bg-primary text-white text-sm font-medium">Novo upload</button>
+        </div>
+      </div>
+
+      <div id="docsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-soft border border-border-light dark:border-border-dark p-5 text-xs text-text-light-secondary dark:text-dark-secondary">
+          Nenhum documento carregado.
+        </div>
+      </div>
+
+      <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-soft border border-border-light dark:border-border-dark p-5 mt-6 reveal card-hover" style="--delay: 320ms;">
+        <h3 class="font-display text-2xl">Atividades recentes</h3>
+        <div class="mt-4 space-y-3 text-sm">
+          <div class="flex items-center justify-between">
+            <span>Upload de laudo medico (Previdenciario)</span>
+            <span class="text-text-light-secondary dark:text-dark-secondary">Ha 2 horas</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Nova minuta de recurso enviada ao cliente</span>
+            <span class="text-text-light-secondary dark:text-dark-secondary">Ha 1 dia</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Contrato assinado por Lucas Ramos</span>
+            <span class="text-text-light-secondary dark:text-dark-secondary">Ha 2 dias</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Upload Documento -->
+      <div id="docUploadModal" class="fixed inset-0 hidden items-center justify-center z-50">
+        <div class="absolute inset-0 bg-black/50" data-close="1"></div>
+        <div class="relative bg-card-light dark:bg-card-dark rounded-xl shadow-soft border border-border-light dark:border-border-dark w-full max-w-4xl max-h-[85vh] overflow-hidden">
+          <div class="flex items-center justify-between px-6 py-4 border-b border-border-light dark:border-border-dark">
+            <div>
+              <h3 class="font-display text-2xl">Novo upload</h3>
+              <p class="text-xs text-text-light-secondary dark:text-dark-secondary">Vincule arquivos a processos, clientes e status de assinatura.</p>
+            </div>
+            <button id="closeUploadModal" class="material-icons-outlined">close</button>
+          </div>
+          <form id="docUploadForm" class="p-6 space-y-4 text-sm">
+            <div>
+              <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Arquivo</label>
+              <input id="docFile" type="file" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2" required />
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Titulo</label>
+                <input id="docTitle" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2" placeholder="Ex: Contrato de honorarios" />
+              </div>
+              <div>
+                <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Versao</label>
+                <input id="docVersion" type="number" min="1" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2" placeholder="1" />
+              </div>
+              <div>
+                <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Processo</label>
+                <select id="docCaseId" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2">
+                  <option value="">Sem processo</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Cliente</label>
+                <select id="docClientId" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2">
+                  <option value="">Sem cliente</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Status do documento</label>
+                <select id="docFileStatus" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2">
+                  <option value="ativo">Ativo</option>
+                  <option value="arquivado">Arquivado</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Status da assinatura</label>
+                <select id="docSignatureStatus" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2">
+                  <option value="nao_enviado">Nao enviado</option>
+                  <option value="enviado">Enviado</option>
+                  <option value="assinado">Assinado</option>
+                  <option value="recusado">Recusado</option>
+                </select>
+              </div>
+              <div class="md:col-span-2">
+                <label class="text-xs text-text-light-secondary dark:text-dark-secondary">Tags (separe por virgula)</label>
+                <input id="docTags" class="mt-1 w-full rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-3 py-2" placeholder="Privado, Processo, Cliente" />
+              </div>
+            </div>
+            <div id="docUploadStatus" class="text-xs text-text-light-secondary dark:text-dark-secondary"></div>
+            <div class="flex items-center justify-end gap-3">
+              <button type="button" data-close="1" class="px-4 py-2 rounded-md border border-border-light dark:border-border-dark text-sm font-medium hover:bg-background-light dark:hover:bg-background-dark">Cancelar</button>
+              <button id="docUploadBtn" class="px-4 py-2 rounded-md bg-primary text-white text-sm font-medium">Enviar arquivo</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  const html = document.documentElement;
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "dark") html.classList.add("dark");
+  document.getElementById("toggleDark")?.addEventListener("click", () => {
+    html.classList.toggle("dark");
+    localStorage.setItem("theme", html.classList.contains("dark") ? "dark" : "light");
+  });
+  const btnToggleNav = document.getElementById("toggleNav");
+  const mobileNav = document.getElementById("mobileNav");
+  btnToggleNav?.addEventListener("click", () => {
+    mobileNav?.classList.toggle("hidden");
+  });
+  const btnToggleSidebar = document.getElementById("toggleSidebar");
+  const toggleSidebarIcon = document.getElementById("toggleSidebarIcon");
+  const setSidebarCollapsed = (collapsed) => {
+    document.body.classList.toggle("sidebar-collapsed", collapsed);
+    if (toggleSidebarIcon) {
+      toggleSidebarIcon.textContent = collapsed ? "chevron_right" : "chevron_left";
+    }
+    localStorage.setItem("sidebar", collapsed ? "collapsed" : "expanded");
+  };
+  const storedSidebar = localStorage.getItem("sidebar");
+  if (storedSidebar === "collapsed") setSidebarCollapsed(true);
+  btnToggleSidebar?.addEventListener("click", () => {
+    setSidebarCollapsed(!document.body.classList.contains("sidebar-collapsed"));
+  });
+
+  const API_BASE = window.API_BASE || "";
+  async function fetchJSON(url, options = {}) {
+    const res = await fetch(url, options);
+    let data = null;
+    try { data = await res.json(); } catch { /* noop */ }
+    if (!res.ok || (data && data.ok === false)) {
+      const msg = (data && (data.error || data.message)) || `${res.status} ${res.statusText}`;
+      throw new Error(msg);
+    }
+    return data ?? {};
+  }
+
+  const docTypeSelect = document.getElementById("docTypeSelect");
+  const docInstructions = document.getElementById("docInstructions");
+  const docClientName = document.getElementById("docClientName");
+  const docOpposingParty = document.getElementById("docOpposingParty");
+  const docProcessNumber = document.getElementById("docProcessNumber");
+  const docCourt = document.getElementById("docCourt");
+  const docCityState = document.getElementById("docCityState");
+  const docSample = document.getElementById("docSample");
+  const docBasePreview = document.getElementById("docBasePreview");
+  const docOutput = document.getElementById("docOutput");
+  const docGenerate = document.getElementById("docGenerate");
+  const docRetry = document.getElementById("docRetry");
+  const docDownload = document.getElementById("docDownload");
+  const docStatus = document.getElementById("docStatus");
+  const docsGrid = document.getElementById("docsGrid");
+  const docSearch = document.getElementById("docSearch");
+  const docStatusFilter = document.getElementById("docStatusFilter");
+  const docSignatureFilter = document.getElementById("docSignatureFilter");
+  const docFilterBtn = document.getElementById("docFilterBtn");
+  const openUploadModal = document.getElementById("openUploadModal");
+  const docUploadModal = document.getElementById("docUploadModal");
+  const closeUploadModal = document.getElementById("closeUploadModal");
+  const docUploadForm = document.getElementById("docUploadForm");
+  const docFile = document.getElementById("docFile");
+  const docTitle = document.getElementById("docTitle");
+  const docVersion = document.getElementById("docVersion");
+  const docCaseId = document.getElementById("docCaseId");
+  const docClientId = document.getElementById("docClientId");
+  const docFileStatus = document.getElementById("docFileStatus");
+  const docSignatureStatus = document.getElementById("docSignatureStatus");
+  const docTags = document.getElementById("docTags");
+  const docUploadStatus = document.getElementById("docUploadStatus");
+  const docUploadBtn = document.getElementById("docUploadBtn");
+
+  let docBaseHtml = "";
+  let docSampleName = "";
+  let lastPayload = null;
+  let templatesByType = {};
+  let docsCache = [];
+  let casesById = new Map();
+  let clientsById = new Map();
+
+  const LOCAL_TEMPLATES = {
+    "peticao inicial": "<article><h1>Peticao inicial</h1><p><strong>Processo:</strong> [NUMERO DO PROCESSO]</p><p><strong>Vara/Tribunal:</strong> [VARA/TRIBUNAL]</p><h3>Partes</h3><p><strong>Requerente:</strong> [CLIENTE]</p><p><strong>Requerido:</strong> [PARTE CONTRARIA]</p><h3>Dos fatos</h3><p>[Descrever fatos relevantes]</p><h3>Do direito</h3><p>[Fundamentos juridicos aplicaveis]</p><h3>Dos pedidos</h3><ol><li>[Pedido 1]</li><li>[Pedido 2]</li><li>[Pedido 3]</li></ol><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Nome do advogado] - OAB [UF]</p></article>",
+    "contestacao": "<article><h1>Contestacao</h1><p><strong>Processo:</strong> [NUMERO DO PROCESSO]</p><p><strong>Vara/Tribunal:</strong> [VARA/TRIBUNAL]</p><h3>Parte requerida</h3><p><strong>Requerido:</strong> [PARTE CONTRARIA]</p><h3>Preliminares</h3><p>[Apontar preliminares, se houver]</p><h3>Do merito</h3><p>[Argumentacao de merito]</p><h3>Dos pedidos</h3><ol><li>[Pedido principal]</li><li>[Pedido subsidiario]</li></ol><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Nome do advogado] - OAB [UF]</p></article>",
+    "replica": "<article><h1>Replica</h1><p><strong>Processo:</strong> [NUMERO DO PROCESSO]</p><p><strong>Vara/Tribunal:</strong> [VARA/TRIBUNAL]</p><h3>Parte autora</h3><p><strong>Requerente:</strong> [CLIENTE]</p><h3>Dos pontos controvertidos</h3><p>[Rebater a contestacao]</p><h3>Da producao de provas</h3><p>[Indicar provas]</p><h3>Dos pedidos</h3><p>[Reiterar pedidos]</p><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Nome do advogado] - OAB [UF]</p></article>",
+    "recurso de apelacao": "<article><h1>Recurso de apelacao</h1><p><strong>Processo:</strong> [NUMERO DO PROCESSO]</p><p><strong>Vara/Tribunal:</strong> [VARA/TRIBUNAL]</p><h3>Recorrente</h3><p>[CLIENTE]</p><h3>Recorrido</h3><p>[PARTE CONTRARIA]</p><h3>Sintese da decisao</h3><p>[Resumo da sentenca]</p><h3>Razoes de reforma</h3><p>[Argumentos juridicos]</p><h3>Pedido</h3><p>[Reforma ou anulacao da decisao]</p><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Nome do advogado] - OAB [UF]</p></article>",
+    "agravo de instrumento": "<article><h1>Agravo de instrumento</h1><p><strong>Processo:</strong> [NUMERO DO PROCESSO]</p><p><strong>Vara/Tribunal:</strong> [VARA/TRIBUNAL]</p><h3>Agravante</h3><p>[CLIENTE]</p><h3>Agravado</h3><p>[PARTE CONTRARIA]</p><h3>Decisao agravada</h3><p>[Descrever decisao interlocutoria]</p><h3>Fundamentos</h3><p>[Motivos do agravo]</p><h3>Pedido</h3><p>[Efeito suspensivo e provimento]</p><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Nome do advogado] - OAB [UF]</p></article>",
+    "agravo interno": "<article><h1>Agravo interno</h1><p><strong>Processo:</strong> [NUMERO DO PROCESSO]</p><h3>Decisao monocratica agravada</h3><p>[Resumo da decisao]</p><h3>Fundamentos</h3><p>[Razoes para reforma]</p><h3>Pedido</h3><p>[Reconsideracao ou provimento do colegiado]</p><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Nome do advogado] - OAB [UF]</p></article>",
+    "embargos de declaracao": "<article><h1>Embargos de declaracao</h1><p><strong>Processo:</strong> [NUMERO DO PROCESSO]</p><h3>Decisao embargada</h3><p>[Resumo da decisao]</p><h3>Vicios apontados</h3><p>[Omissao, contradicao, obscuridade ou erro material]</p><h3>Pedido</h3><p>[Integracao e esclarecimentos]</p><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Nome do advogado] - OAB [UF]</p></article>",
+    "recurso especial": "<article><h1>Recurso especial</h1><p><strong>Processo:</strong> [NUMERO DO PROCESSO]</p><h3>Recorrente</h3><p>[CLIENTE]</p><h3>Recorrido</h3><p>[PARTE CONTRARIA]</p><h3>Cabimento</h3><p>[Requisitos de admissibilidade]</p><h3>Razoes recursais</h3><p>[Violacao de lei federal]</p><h3>Pedido</h3><p>[Conhecimento e provimento]</p><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Nome do advogado] - OAB [UF]</p></article>",
+    "recurso extraordinario": "<article><h1>Recurso extraordinario</h1><p><strong>Processo:</strong> [NUMERO DO PROCESSO]</p><h3>Recorrente</h3><p>[CLIENTE]</p><h3>Recorrido</h3><p>[PARTE CONTRARIA]</p><h3>Repercussao geral</h3><p>[Demonstrar repercussao geral]</p><h3>Razoes recursais</h3><p>[Violacao constitucional]</p><h3>Pedido</h3><p>[Conhecimento e provimento]</p><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Nome do advogado] - OAB [UF]</p></article>",
+    "mandado de seguranca": "<article><h1>Mandado de seguranca</h1><h3>Impetrante</h3><p>[CLIENTE]</p><h3>Autoridade coatora</h3><p>[AUTORIDADE COATORA]</p><h3>Dos fatos</h3><p>[Descrever ato ilegal/abusivo]</p><h3>Do direito liquido e certo</h3><p>[Fundamentos juridicos]</p><h3>Pedido liminar</h3><p>[Se cabivel]</p><h3>Pedidos finais</h3><p>[Confirmacao da seguranca]</p><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Nome do advogado] - OAB [UF]</p></article>",
+    "habeas corpus": "<article><h1>Habeas corpus</h1><h3>Paciente</h3><p>[NOME DO PACIENTE]</p><h3>Autoridade coatora</h3><p>[AUTORIDADE COATORA]</p><h3>Dos fatos</h3><p>[Descrever constrangimento ilegal]</p><h3>Do direito</h3><p>[Fundamentos juridicos]</p><h3>Pedido</h3><p>[Concessao da ordem]</p><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Nome do advogado] - OAB [UF]</p></article>",
+    "notificacao extrajudicial": "<article><h1>Notificacao extrajudicial</h1><p><strong>Notificante:</strong> [CLIENTE]</p><p><strong>Notificado:</strong> [PARTE CONTRARIA]</p><h3>Assunto</h3><p>[Assunto da notificacao]</p><h3>Conteudo</h3><p>[Texto da notificacao]</p><h3>Prazo</h3><p>[Prazo para resposta/regularizacao]</p><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Nome do advogado] - OAB [UF]</p></article>",
+    "contrato de honorarios": "<article><h1>Contrato de honorarios</h1><h3>Partes</h3><p><strong>Contratante:</strong> [CLIENTE]</p><p><strong>Contratado:</strong> [NOME DO ADVOGADO/ESCRITORIO]</p><h3>Objeto</h3><p>[Descricao dos servicos]</p><h3>Honorarios</h3><p>[Valores, percentuais e forma de pagamento]</p><h3>Vigencia</h3><p>[Prazo e condicoes]</p><h3>Disposicoes gerais</h3><p>[Clausulas adicionais]</p><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Contratante]</p><p>___________________________________</p><p>[Contratado]</p></article>",
+    "procuracao": "<article><h1>Procuracao</h1><p><strong>Outorgante:</strong> [CLIENTE]</p><p><strong>Outorgado:</strong> [NOME DO ADVOGADO]</p><h3>Poderes</h3><p>[Descricao dos poderes outorgados]</p><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Assinatura do outorgante]</p></article>",
+    "parecer juridico": "<article><h1>Parecer juridico</h1><h3>Consulta</h3><p>[Descricao da consulta]</p><h3>Relatorio</h3><p>[Resumo dos fatos]</p><h3>Fundamentacao</h3><p>[Analise juridica]</p><h3>Conclusao</h3><p>[Conclusao do parecer]</p><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Nome do advogado] - OAB [UF]</p></article>",
+    "acordo judicial/extrajudicial": "<article><h1>Acordo judicial/extrajudicial</h1><h3>Partes</h3><p>[CLIENTE]</p><p>[PARTE CONTRARIA]</p><h3>Clausulas do acordo</h3><ol><li>[Clausula 1]</li><li>[Clausula 2]</li><li>[Clausula 3]</li></ol><h3>Multas e penalidades</h3><p>[Condicoes de descumprimento]</p><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Assinatura das partes]</p></article>",
+    "generico": "<article><h1>Documento juridico</h1><h3>Contexto</h3><p>[Resumo do caso]</p><h3>Fundamentos juridicos</h3><p>[Base legal]</p><h3>Pedidos</h3><p>[Pedidos principais]</p><p>[Cidade/UF], [data].</p><p>___________________________________</p><p>[Nome do advogado] - OAB [UF]</p></article>",
+  };
+
+  const escapeHtml = (text) =>
+    String(text || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+  const formatFileSize = (value) => {
+    const size = Number(value || 0);
+    if (!Number.isFinite(size) || size <= 0) return "0 KB";
+    const units = ["B", "KB", "MB", "GB"];
+    let idx = 0;
+    let amount = size;
+    while (amount >= 1024 && idx < units.length - 1) {
+      amount /= 1024;
+      idx += 1;
+    }
+    return `${amount.toFixed(amount >= 10 || idx === 0 ? 0 : 1)} ${units[idx]}`;
+  };
+
+  const formatDate = (value) => {
+    if (!value) return "--";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "--";
+    return date.toLocaleDateString("pt-BR");
+  };
+
+  const statusToneMap = {
+    ativo: "emerald",
+    arquivado: "rose",
+  };
+
+  const signatureToneMap = {
+    nao_enviado: "amber",
+    enviado: "sky",
+    assinado: "emerald",
+    recusado: "rose",
+  };
+
+  const labelize = (value, fallback = "Nao definido") => {
+    const raw = String(value || "").trim();
+    if (!raw) return fallback;
+    return raw
+      .replace(/_/g, " ")
+      .replace(/\b\w/g, (match) => match.toUpperCase());
+  };
+
+  const renderTags = (tags = []) => {
+    const list = Array.isArray(tags) ? tags.filter((tag) => String(tag || "").trim()) : [];
+    if (!list.length) {
+      return '<span class="text-xs text-text-light-secondary dark:text-dark-secondary">Sem tags</span>';
+    }
+    return list
+      .slice(0, 4)
+      .map((tag) => `<span class="badge" data-tone="violet">${escapeHtml(tag)}</span>`)
+      .join("");
+  };
+
+  const renderDocCard = (doc) => {
+    const client = doc.client_id ? clientsById.get(doc.client_id) : null;
+    const caseItem = doc.case_id ? casesById.get(doc.case_id) : null;
+    const clientLabel = client ? client.name : "Sem cliente";
+    const caseLabel = caseItem ? caseItem.title : "Sem processo";
+    const statusTone = statusToneMap[doc.status] || "sky";
+    const signatureTone = signatureToneMap[doc.signature_status] || "amber";
+    const displayTitle = doc.title || doc.original_filename || "Documento";
+    const displayFile = doc.original_filename || "Arquivo";
+    const updatedAt = formatDate(doc.updated_at || doc.created_at);
+    const signatureUrl = doc.signature_url || "";
+    const signatureAction = signatureUrl ? "signature-link" : "signature-request";
+    const signatureLabel = signatureUrl
+      ? "Abrir assinatura"
+      : (doc.signature_status === "enviado" ? "Reenviar assinatura" : "Enviar assinatura");
+    return `
+      <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-soft border border-border-light dark:border-border-dark p-5 flex flex-col gap-3 card-hover" data-doc-id="${doc.id}">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="font-medium text-sm">${escapeHtml(displayTitle)}</div>
+            <div class="text-xs text-text-light-secondary dark:text-dark-secondary">${escapeHtml(displayFile)}</div>
+          </div>
+          <span class="badge" data-tone="${statusTone}">${escapeHtml(labelize(doc.status, "Ativo"))}</span>
+        </div>
+        <div class="text-xs text-text-light-secondary dark:text-dark-secondary space-y-1">
+          <div>Cliente: ${escapeHtml(clientLabel)}${doc.client_id ? ` <span class="text-[10px]">#${doc.client_id}</span>` : ""}</div>
+          <div>Processo: ${escapeHtml(caseLabel)}${doc.case_id ? ` <span class="text-[10px]">#${doc.case_id}</span>` : ""}</div>
+          <div>Versao ${Number(doc.version || 1)} • ${formatFileSize(doc.size)}</div>
+        </div>
+        <div class="flex flex-wrap gap-2">${renderTags(doc.tags)}</div>
+        <div class="flex items-center justify-between text-xs text-text-light-secondary dark:text-dark-secondary">
+          <span class="badge" data-tone="${signatureTone}">${escapeHtml(labelize(doc.signature_status, "Nao enviado"))}</span>
+          <span>Atualizado: ${escapeHtml(updatedAt)}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <select data-field="status" data-id="${doc.id}" class="h-9 rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-2 text-xs">
+            <option value="ativo"${doc.status === "ativo" ? " selected" : ""}>Ativo</option>
+            <option value="arquivado"${doc.status === "arquivado" ? " selected" : ""}>Arquivado</option>
+          </select>
+          <select data-field="signature_status" data-id="${doc.id}" class="h-9 rounded-md border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark px-2 text-xs">
+            <option value="nao_enviado"${doc.signature_status === "nao_enviado" ? " selected" : ""}>Nao enviado</option>
+            <option value="enviado"${doc.signature_status === "enviado" ? " selected" : ""}>Enviado</option>
+            <option value="assinado"${doc.signature_status === "assinado" ? " selected" : ""}>Assinado</option>
+            <option value="recusado"${doc.signature_status === "recusado" ? " selected" : ""}>Recusado</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button data-action="download" data-id="${doc.id}" class="px-3 py-1.5 rounded-md bg-primary text-white text-xs font-medium">Baixar</button>
+          <button data-action="${signatureAction}" data-id="${doc.id}" class="px-3 py-1.5 rounded-md border border-border-light dark:border-border-dark text-xs font-medium hover:bg-background-light dark:hover:bg-background-dark">${signatureLabel}</button>
+          <button data-action="delete" data-id="${doc.id}" class="px-3 py-1.5 rounded-md border border-border-light dark:border-border-dark text-xs font-medium hover:bg-background-light dark:hover:bg-background-dark">Excluir</button>
+        </div>
+      </div>
+    `;
+  };
+
+  const renderDocuments = (items = []) => {
+    if (!docsGrid) return;
+    if (!items.length) {
+      docsGrid.innerHTML = `
+        <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-soft border border-border-light dark:border-border-dark p-5 text-xs text-text-light-secondary dark:text-dark-secondary">
+          Nenhum documento encontrado.
+        </div>
+      `;
+      return;
+    }
+    docsGrid.innerHTML = items.map((doc) => renderDocCard(doc)).join("");
+  };
+
+  const setModalOpen = (open) => {
+    if (!docUploadModal) return;
+    docUploadModal.classList.toggle("hidden", !open);
+    docUploadModal.classList.toggle("flex", open);
+  };
+
+  const setUploadStatus = (text, tone = "base") => {
+    if (!docUploadStatus) return;
+    docUploadStatus.textContent = text;
+    docUploadStatus.classList.remove("text-emerald-600", "text-amber-600", "text-rose-500");
+    if (tone === "ok") docUploadStatus.classList.add("text-emerald-600");
+    if (tone === "warn") docUploadStatus.classList.add("text-amber-600");
+    if (tone === "error") docUploadStatus.classList.add("text-rose-500");
+  };
+
+  const fillSelectOptions = (select, items, labelFn) => {
+    if (!select) return;
+    const placeholder = select.querySelector("option[value='']")?.cloneNode(true);
+    select.innerHTML = "";
+    if (placeholder) select.appendChild(placeholder);
+    items.forEach((item) => {
+      const opt = document.createElement("option");
+      opt.value = item.id;
+      opt.textContent = labelFn(item);
+      select.appendChild(opt);
+    });
+  };
+
+  const loadDocumentOptions = async () => {
+    try {
+      const [casesResp, clientsResp] = await Promise.all([
+        fetchJSON(`${API_BASE}/api/cases?page_size=200`),
+        fetchJSON(`${API_BASE}/api/crm/clients?page_size=200`),
+      ]);
+
+      const cases = Array.isArray(casesResp) ? casesResp : (casesResp.items || []);
+      const clients = clientsResp.items || [];
+      casesById = new Map(cases.map((item) => [item.id, item]));
+      clientsById = new Map(clients.map((item) => [item.id, item]));
+
+      fillSelectOptions(docCaseId, cases, (item) => `${item.title}${item.cnj ? ` (${item.cnj})` : ""}`);
+      fillSelectOptions(docClientId, clients, (item) => item.name);
+    } catch (err) {
+      console.warn("Nao foi possivel carregar clientes/processos.", err);
+    }
+  };
+
+  const buildDocumentQuery = () => {
+    const params = new URLSearchParams();
+    if (docSearch?.value) params.set("q", docSearch.value.trim());
+    if (docStatusFilter?.value) params.set("status", docStatusFilter.value);
+    if (docSignatureFilter?.value) params.set("signature_status", docSignatureFilter.value);
+    return params.toString();
+  };
+
+  const loadDocuments = async () => {
+    if (!docsGrid) return;
+    docsGrid.innerHTML = `
+      <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-soft border border-border-light dark:border-border-dark p-5 text-xs text-text-light-secondary dark:text-dark-secondary">
+        Carregando documentos...
+      </div>
+    `;
+    try {
+      const query = buildDocumentQuery();
+      const url = query ? `${API_BASE}/api/documents/files?${query}` : `${API_BASE}/api/documents/files`;
+      const resp = await fetchJSON(url);
+      const items = resp.items || [];
+      docsCache = items;
+      renderDocuments(items);
+    } catch (err) {
+      console.error(err);
+      docsGrid.innerHTML = `
+        <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-soft border border-border-light dark:border-border-dark p-5 text-xs text-rose-500">
+          Falha ao carregar documentos.
+        </div>
+      `;
+    }
+  };
+
+  const uploadDocument = async () => {
+    if (!docUploadForm || !docFile || !docFile.files || !docFile.files[0]) {
+      setUploadStatus("Selecione um arquivo para enviar.", "warn");
+      return;
+    }
+    setUploadStatus("Enviando arquivo...", "warn");
+    if (docUploadBtn) docUploadBtn.disabled = true;
+    try {
+      const payload = new FormData();
+      payload.append("file", docFile.files[0]);
+      if (docTitle?.value) payload.append("title", docTitle.value);
+      if (docVersion?.value) payload.append("version", docVersion.value);
+      if (docCaseId?.value) payload.append("case_id", docCaseId.value);
+      if (docClientId?.value) payload.append("client_id", docClientId.value);
+      if (docFileStatus?.value) payload.append("status", docFileStatus.value);
+      if (docSignatureStatus?.value) payload.append("signature_status", docSignatureStatus.value);
+      if (docTags?.value) payload.append("tags", docTags.value);
+
+      const res = await fetch(`${API_BASE}/api/documents/files`, {
+        method: "POST",
+        body: payload,
+      });
+      if (!res.ok) {
+        let detail = "";
+        try {
+          const data = await res.json();
+          detail = data?.detail || data?.error || "";
+        } catch {
+          // noop
+        }
+        throw new Error(detail || `${res.status} ${res.statusText}`);
+      }
+      setUploadStatus("Arquivo enviado com sucesso.", "ok");
+      docUploadForm.reset();
+      setModalOpen(false);
+      await loadDocuments();
+    } catch (err) {
+      console.error(err);
+      setUploadStatus("Falha ao enviar arquivo.", "error");
+    } finally {
+      if (docUploadBtn) docUploadBtn.disabled = false;
+    }
+  };
+
+  const textToHtml = (text) => {
+    const chunks = String(text || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    if (!chunks.length) return "";
+    return chunks
+      .map((p) => `<p>${escapeHtml(p).replace(/\n/g, "<br/>")}</p>`)
+      .join("\n");
+  };
+
+  const normalizeDocType = (value) =>
+    String(value || "").trim().toLowerCase().replace(/\s+/g, " ");
+
+  const getTemplateFor = (value) => {
+    const key = normalizeDocType(value);
+    return templatesByType[key] || LOCAL_TEMPLATES[key] || LOCAL_TEMPLATES.generico || "";
+  };
+
+  const normalizeHtml = (raw) => {
+    const source = String(raw || "").trim();
+    if (!source) return "";
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(source, "text/html");
+    const body = doc && doc.body ? doc.body.innerHTML : source;
+    return body.trim();
+  };
+
+  const ensureArticle = (html) => {
+    const content = String(html || "").trim();
+    if (!content) return "";
+    if (/<article[\\s>]/i.test(content)) return content;
+    return `<article>${content}</article>`;
+  };
+
+  async function loadTemplates() {
+    try {
+      const resp = await fetchJSON(`${API_BASE}/api/documents/templates`);
+      if (resp && resp.templates) {
+        templatesByType = resp.templates;
+      }
+    } catch (err) {
+      console.warn("Nao foi possivel carregar templates do backend.", err);
+    }
+  }
+
+  const setDocStatus = (text, tone = "base") => {
+    if (!docStatus) return;
+    docStatus.textContent = text;
+    docStatus.classList.remove("text-emerald-600", "text-amber-600", "text-rose-500");
+    if (tone === "ok") docStatus.classList.add("text-emerald-600");
+    if (tone === "warn") docStatus.classList.add("text-amber-600");
+    if (tone === "error") docStatus.classList.add("text-rose-500");
+  };
+
+  async function fileToHtml(file) {
+    const name = (file && file.name ? file.name : "").toLowerCase();
+    if (name.endsWith(".pdf") || file.type === "application/pdf") {
+      throw new Error("Arquivo PDF nao suportado. Envie .docx, .txt, .md ou .html.");
+    }
+    if (name.endsWith(".docx")) {
+      if (!window.mammoth || !window.mammoth.convertToHtml) {
+        throw new Error("Leitor .docx indisponivel.");
+      }
+      const arrayBuffer = await file.arrayBuffer();
+      const result = await window.mammoth.convertToHtml({ arrayBuffer });
+      return ensureArticle(normalizeHtml(result.value || ""));
+    }
+    const text = await file.text();
+    if (name.endsWith(".html") || name.endsWith(".htm")) {
+      return ensureArticle(normalizeHtml(text));
+    }
+    return ensureArticle(textToHtml(text));
+  }
+
+function cleanBaseHtml(html) {
+  const trimmed = String(html || "").trim();
+  if (!trimmed || trimmed === "<br>" || trimmed === "<div><br></div>") return "";
+  return trimmed;
+}
+
+function getBaseHtmlFromPreview() {
+  if (docBasePreview) {
+    return cleanBaseHtml(docBasePreview.innerHTML);
+  }
+  return cleanBaseHtml(docBaseHtml);
+}
+
+function updateBasePreview() {
+  if (!docBasePreview) return;
+  if (!docBaseHtml) {
+    docBasePreview.innerHTML = "";
+    return;
+  }
+  docBasePreview.innerHTML = docBaseHtml;
+}
+
+docBasePreview?.addEventListener("input", () => {
+  docBaseHtml = getBaseHtmlFromPreview();
+});
+
+function applyTemplateToPreview(force = false) {
+  if (!docTypeSelect) return;
+  if (!force && docSample?.files?.length) return;
+  const template = getTemplateFor(docTypeSelect.value);
+  if (!template) return;
+  docBaseHtml = template;
+  docSampleName = `Template: ${docTypeSelect.value}`;
+  updateBasePreview();
+  setDocStatus("Modelo base carregado.", "ok");
+}
+
+function buildPayload() {
+  const fields = {
+    cliente: docClientName?.value || "",
+    parte_contraria: docOpposingParty?.value || "",
+    numero_processo: docProcessNumber?.value || "",
+    vara_tribunal: docCourt?.value || "",
+    cidade_uf: docCityState?.value || "",
+  };
+  Object.keys(fields).forEach((key) => {
+    if (!fields[key]) delete fields[key];
+  });
+  const baseHtml = getBaseHtmlFromPreview();
+  docBaseHtml = baseHtml;
+  return {
+    doc_type: docTypeSelect?.value || "Peticao inicial",
+    instructions: docInstructions?.value || "",
+    fields,
+    base_html: baseHtml || null,
+    sample_name: docSampleName || null,
+  };
+}
+
+  async function requestDraft(payload, isRetry = false) {
+    if (!docOutput) return;
+    setDocStatus(isRetry ? "Regerando documento..." : "Gerando documento...", "warn");
+    docGenerate && (docGenerate.disabled = true);
+    docRetry && (docRetry.disabled = true);
+    docDownload && (docDownload.disabled = true);
+    try {
+      const resp = await fetchJSON(`${API_BASE}/api/documents/draft`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      docOutput.innerHTML = resp.html || "";
+      docRetry && (docRetry.disabled = false);
+      docDownload && (docDownload.disabled = !docOutput.innerHTML.trim());
+      setDocStatus(resp.warning ? resp.warning : "Documento pronto para edicao.", resp.warning ? "warn" : "ok");
+    } catch (err) {
+      console.error(err);
+      setDocStatus("Falha ao gerar documento.", "error");
+    } finally {
+      docGenerate && (docGenerate.disabled = false);
+    }
+  }
+
+  docSample?.addEventListener("change", async (event) => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) {
+      docSampleName = "";
+      applyTemplateToPreview(true);
+      return;
+    }
+    setDocStatus("Convertendo amostra...", "warn");
+    try {
+      docBaseHtml = await fileToHtml(file);
+      docSampleName = file.name || "";
+      updateBasePreview();
+      setDocStatus("Amostra convertida para HTML.", "ok");
+    } catch (err) {
+      console.error(err);
+      if (docSample) docSample.value = "";
+      docBaseHtml = "";
+      docSampleName = "";
+      applyTemplateToPreview(true);
+      const msg = err && err.message ? err.message : "Falha ao ler a amostra.";
+      setDocStatus(msg, "error");
+    }
+  });
+
+  docTypeSelect?.addEventListener("change", () => {
+    if (docSample?.files?.length) {
+      setDocStatus("Amostra ativa. Remova para usar o template.", "warn");
+      return;
+    }
+    applyTemplateToPreview(true);
+  });
+
+  docGenerate?.addEventListener("click", async () => {
+    const payload = buildPayload();
+    if (!payload.instructions && !payload.base_html && Object.keys(payload.fields || {}).length === 0) {
+      setDocStatus("Informe detalhes do caso ou carregue uma amostra.", "warn");
+      return;
+    }
+    lastPayload = payload;
+    await requestDraft(payload, false);
+  });
+
+  docRetry?.addEventListener("click", async () => {
+    if (!lastPayload) return;
+    await requestDraft(lastPayload, true);
+  });
+
+  const getDocHtmlForPdf = () => {
+    if (!docOutput) return "";
+    const html = docOutput.innerHTML || "";
+    return html.trim();
+  };
+
+  async function downloadPdfFromServer(html, filename) {
+    try {
+      const res = await fetch(`${API_BASE}/api/documents/pdf`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          html,
+          doc_type: docTypeSelect?.value || "Documento juridico",
+        }),
+      });
+      if (!res.ok) {
+        let detail = "";
+        try {
+          const data = await res.json();
+          detail = data?.detail ? String(data.detail) : "";
+        } catch {
+          // noop
+        }
+        throw new Error(detail || `Erro ${res.status}`);
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      return true;
+    } catch (err) {
+      console.error(err);
+      return false;
+    }
+  }
+
+  docDownload?.addEventListener("click", async () => {
+    const html = getDocHtmlForPdf();
+    if (!docOutput || !html) {
+      setDocStatus("Nao ha documento para baixar.", "warn");
+      return;
+    }
+    const safeType = (docTypeSelect?.value || "documento").toLowerCase().replace(/\s+/g, "-");
+    const filename = `jurishub-${safeType}.pdf`;
+    setDocStatus("Gerando PDF...", "warn");
+    const serverOk = await downloadPdfFromServer(html, filename);
+    if (serverOk) {
+      setDocStatus("PDF pronto para download.", "ok");
+      return;
+    }
+    setDocStatus("Falha no servidor. Tentando gerar localmente...", "warn");
+    if (window.html2pdf) {
+      const pdfContainer = document.createElement("div");
+      pdfContainer.style.position = "fixed";
+      pdfContainer.style.left = "0";
+      pdfContainer.style.top = "0";
+      pdfContainer.style.width = "794px";
+      pdfContainer.style.padding = "56px 48px";
+      pdfContainer.style.background = "#ffffff";
+      pdfContainer.style.color = "#0f172a";
+      pdfContainer.style.fontFamily = "'Source Sans 3', sans-serif";
+      pdfContainer.style.fontSize = "12pt";
+      pdfContainer.style.lineHeight = "1.6";
+      pdfContainer.style.boxSizing = "border-box";
+      pdfContainer.style.zIndex = "9999";
+      pdfContainer.style.setProperty("--color-text", "#0f172a");
+      pdfContainer.style.setProperty("--color-text-muted", "#475569");
+      pdfContainer.style.setProperty("--tw-prose-body", "#0f172a");
+      pdfContainer.style.setProperty("--tw-prose-headings", "#0f172a");
+      pdfContainer.style.setProperty("--tw-prose-links", "#1d4ed8");
+      pdfContainer.style.setProperty("--tw-prose-bold", "#0f172a");
+      pdfContainer.style.setProperty("--tw-prose-counters", "#0f172a");
+      pdfContainer.style.setProperty("--tw-prose-bullets", "#0f172a");
+
+      const contentClone = docOutput.cloneNode(true);
+      contentClone.removeAttribute("contenteditable");
+      contentClone.classList.remove("doc-editor", "prose", "dark:prose-invert");
+      contentClone.style.background = "transparent";
+      contentClone.style.border = "none";
+      contentClone.style.padding = "0";
+      contentClone.style.color = "#0f172a";
+      contentClone.style.maxWidth = "100%";
+      pdfContainer.appendChild(contentClone);
+      document.body.appendChild(pdfContainer);
+
+      contentClone.querySelectorAll("h1, h2, h3").forEach((el) => {
+        el.style.fontFamily = "'Inter', sans-serif";
+        el.style.marginTop = "18px";
+        el.style.marginBottom = "10px";
+      });
+      contentClone.querySelectorAll("p, li").forEach((el) => {
+        el.style.marginBottom = "8px";
+      });
+      contentClone.querySelectorAll("ol, ul").forEach((el) => {
+        el.style.paddingLeft = "20px";
+      });
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 60));
+        await window.html2pdf()
+          .from(pdfContainer)
+          .set({
+            margin: [12, 12, 12, 12],
+            filename,
+            pagebreak: { mode: ["css", "legacy"] },
+            html2canvas: {
+              scale: 2,
+              backgroundColor: "#ffffff",
+              useCORS: true,
+              windowWidth: pdfContainer.scrollWidth,
+              windowHeight: pdfContainer.scrollHeight,
+              scrollX: 0,
+              scrollY: 0,
+            },
+            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+          })
+          .save();
+        setDocStatus("PDF gerado localmente.", "ok");
+      } catch (err) {
+        console.error(err);
+        setDocStatus("Falha ao gerar PDF.", "error");
+      } finally {
+        pdfContainer.remove();
+      }
+    } else {
+      window.print();
+    }
+  });
+
+  const updateDocument = async (docId, payload) => {
+    await fetchJSON(`${API_BASE}/api/documents/files/${docId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  };
+
+  const findDocById = (docId) => docsCache.find((doc) => doc.id === docId);
+
+  const requestSignature = async (doc) => {
+    if (!doc) return;
+    const ok = window.confirm("Enviar este documento para assinatura?");
+    if (!ok) return;
+    const client = doc.client_id ? clientsById.get(doc.client_id) : null;
+    const payload = {
+      recipient_name: client?.name || "",
+      recipient_email: client?.email || "",
+      recipient_phone: client?.phone || "",
+    };
+    await fetchJSON(`${API_BASE}/api/documents/files/${doc.id}/signature/request`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    await loadDocuments();
+  };
+
+  docFilterBtn?.addEventListener("click", () => {
+    loadDocuments();
+  });
+
+  docSearch?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      loadDocuments();
+    }
+  });
+
+  docStatusFilter?.addEventListener("change", () => {
+    loadDocuments();
+  });
+
+  docSignatureFilter?.addEventListener("change", () => {
+    loadDocuments();
+  });
+
+  openUploadModal?.addEventListener("click", () => {
+    setUploadStatus("");
+    setModalOpen(true);
+  });
+
+  closeUploadModal?.addEventListener("click", () => {
+    setModalOpen(false);
+  });
+
+  docUploadModal?.addEventListener("click", (event) => {
+    const target = event.target;
+    if (target && target.dataset && target.dataset.close) {
+      setModalOpen(false);
+    }
+  });
+
+  docUploadForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    uploadDocument();
+  });
+
+  docsGrid?.addEventListener("change", async (event) => {
+    const target = event.target;
+    if (!target || !target.dataset || !target.dataset.field) return;
+    const field = target.dataset.field;
+    const docId = Number(target.dataset.id);
+    if (!docId) return;
+    try {
+      await updateDocument(docId, { [field]: target.value });
+      await loadDocuments();
+    } catch (err) {
+      console.error(err);
+    }
+  });
+
+  docsGrid?.addEventListener("click", async (event) => {
+    const target = event.target;
+    const actionEl = target?.closest("[data-action]");
+    if (!actionEl) return;
+    const action = actionEl.dataset.action;
+    const docId = Number(actionEl.dataset.id);
+    if (!docId) return;
+    if (action === "download") {
+      window.location.href = `${API_BASE}/api/documents/files/${docId}/download`;
+      return;
+    }
+    if (action === "signature-link") {
+      const doc = findDocById(docId);
+      if (doc?.signature_url) {
+        window.open(doc.signature_url, "_blank", "noopener");
+      }
+      return;
+    }
+    if (action === "signature-request") {
+      try {
+        await requestSignature(findDocById(docId));
+      } catch (err) {
+        console.error(err);
+      }
+      return;
+    }
+    if (action === "delete") {
+      const ok = window.confirm("Deseja excluir este documento?");
+      if (!ok) return;
+      try {
+        await fetchJSON(`${API_BASE}/api/documents/files/${docId}`, { method: "DELETE" });
+        await loadDocuments();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  });
+
+  loadDocumentOptions();
+  loadDocuments();
+
+  loadTemplates().finally(() => applyTemplateToPreview(false));
+})();
+</script>
+</body>
+</html>
+
+
+

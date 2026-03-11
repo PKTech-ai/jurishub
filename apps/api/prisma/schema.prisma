@@ -1,0 +1,278 @@
+// Prisma schema (SQLite dev). Troque provider/url quando migrar p/ Postgres.
+
+generator client {
+  provider = "prisma-client-js"
+  engineType = "binary"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  id         Int      @id @default(autoincrement())
+  name       String
+  externalId String?  @unique
+  doc        String?
+  phone      String?
+  email      String?
+  address    String?
+  notes      String?
+  profession String?
+  nature     String?
+  birthDate  String?
+  createdAt  DateTime @default(now())
+
+  leads      Lead[]
+  cases      Case[]
+  deadlines  Deadline[]
+  tickets    Ticket[]
+  activities LeadActivity[]
+  cache      ClientCache?
+  documentFiles DocumentFile[]
+}
+
+model Lead {
+  id             Int      @id @default(autoincrement())
+  name           String
+  email          String?
+  phone          String?
+  source         String?
+  status         String   @default("novo")
+  stage          String?
+  assignedUserId Int?
+  clientId       Int?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  client         Client?  @relation(fields: [clientId], references: [id])
+  activities     LeadActivity[]
+}
+
+model LeadActivity {
+  id         Int      @id @default(autoincrement())
+  leadId     Int?
+  clientId   Int?
+  type       String
+  summary    String
+  occurredAt DateTime
+  createdBy  Int?
+  createdAt  DateTime @default(now())
+
+  lead       Lead?    @relation(fields: [leadId], references: [id])
+  client     Client?  @relation(fields: [clientId], references: [id])
+}
+
+model Case {
+  id                Int      @id @default(autoincrement())
+  clientId          Int?
+  cnj               String?
+  title             String
+  court             String?
+  actionType        String?
+  status            String   @default("ativo")
+  responsibleUserId Int?
+  tags              String?
+  createdAt         DateTime @default(now())
+
+  client            Client?  @relation(fields: [clientId], references: [id])
+  updates           CaseUpdate[]
+  deadlines         Deadline[]
+  documentFiles     DocumentFile[]
+  checklistItems    CaseChecklistItem[]
+}
+
+model CaseUpdate {
+  id          Int      @id @default(autoincrement())
+  caseId      Int
+  date        DateTime
+  description String
+  createdBy   Int?
+  createdAt   DateTime @default(now())
+
+  case        Case     @relation(fields: [caseId], references: [id])
+}
+
+model Deadline {
+  id        Int      @id @default(autoincrement())
+  caseId    Int?
+  clientId  Int?
+  dueAt     DateTime
+  type      String
+  priority  String   @default("normal")
+  status    String   @default("pendente")
+  remindAt  DateTime?
+  createdBy Int?
+  createdAt DateTime @default(now())
+
+  case      Case?    @relation(fields: [caseId], references: [id])
+  client    Client?  @relation(fields: [clientId], references: [id])
+}
+
+model Ticket {
+  id             Int      @id @default(autoincrement())
+  clientId       Int?
+  subject        String
+  status         String   @default("aberto")
+  priority       String   @default("normal")
+  channel        String   @default("web")
+  assignedUserId Int?
+  createdBy      Int?
+  threadId       Int?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  client         Client?  @relation(fields: [clientId], references: [id])
+  thread         ChatThread? @relation(fields: [threadId], references: [id])
+}
+
+model FinanceEntry {
+  id        Int      @id @default(autoincrement())
+  type      String
+  title     String
+  category  String?
+  amount    Float
+  status    String   @default("open")
+  dueAt     DateTime
+  paidAt    DateTime?
+  clientId  Int?
+  caseId    Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ClientCache {
+  id              Int      @id
+  reviewed        Boolean  @default(false)
+  responsible     String?
+  eligibleBenefits Json?
+  lastAiAt        DateTime?
+  rawContext      String?
+  email           String?
+
+  client          Client   @relation(fields: [id], references: [id])
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("assistente")
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  chatMessages ChatMessage[] @relation("UserChatMessages")
+}
+
+model NotificationsLog {
+  id            Int      @id @default(autoincrement())
+  eventType     String
+  entityType    String?
+  entityId      String?
+  status        String
+  responseCode  Int?
+  payloadExcerpt String?
+  createdAt     DateTime @default(now())
+}
+
+model DocumentFile {
+  id                Int      @id @default(autoincrement())
+  title             String
+  originalFilename  String
+  storedFilename    String   @unique
+  mimeType          String?
+  size              Int      @default(0)
+  status            String   @default("ativo")
+  signatureStatus   String   @default("nao_enviado")
+  signatureProvider String?
+  signatureRequestId String?
+  signatureUrl      String?
+  version           Int      @default(1)
+  tags              Json?
+  caseId            Int?
+  clientId          Int?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  client            Client? @relation(fields: [clientId], references: [id])
+  case              Case?   @relation(fields: [caseId], references: [id])
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  userId     Int?
+  action     String
+  entityType String
+  entityId   String?
+  metaJson   Json?
+  createdAt  DateTime @default(now())
+}
+
+model Document {
+  id        Int      @id @default(autoincrement())
+  title     String
+  docType   String?
+  html      String
+  status    String   @default("draft")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ChatThread {
+  id        Int      @id @default(autoincrement())
+  title     String?
+  scope     String   @default("general")
+  scopeId   Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  messages  ChatMessage[]
+  tickets   Ticket[]
+
+  @@unique([scope, scopeId])
+}
+
+model ChatMessage {
+  id        Int      @id @default(autoincrement())
+  threadId  Int
+  role      String
+  content   String
+  message   String?
+  senderUserId Int?
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+
+  thread    ChatThread @relation(fields: [threadId], references: [id])
+  sender    User? @relation("UserChatMessages", fields: [senderUserId], references: [id])
+}
+
+model ChecklistTemplate {
+  id          Int      @id @default(autoincrement())
+  name        String
+  actionType  String
+  description String?
+  items       Json
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  caseItems   CaseChecklistItem[]
+}
+
+model CaseChecklistItem {
+  id          Int      @id @default(autoincrement())
+  caseId      Int
+  templateId  Int?
+  label       String
+  position    Int      @default(0)
+  done        Boolean  @default(false)
+  completedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  case        Case     @relation(fields: [caseId], references: [id])
+  template    ChecklistTemplate? @relation(fields: [templateId], references: [id])
+}
